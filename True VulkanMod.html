@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>True VulkanMod | Download Modpack & Shaders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a0f;
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(220, 38, 38, 0.08) 0%, #0a0a0f 80%);
+            pointer-events: none;
+            z-index: -2;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1.2rem;
+        }
+        .header {
+            text-align: center;
+            margin: 1rem 0 1.5rem;
+        }
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 20%, #ef4444 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subhead {
+            font-size: 1rem;
+            color: #b9c3e6;
+            border-top: 1px solid rgba(239, 68, 68, 0.4);
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+        .creator-badge {
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            background: rgba(239,68,68,0.15);
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .creator-badge i {
+            color: #ef4444;
+        }
+        .creator-badge a {
+            color: #ef4444;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .creator-badge a:hover {
+            text-decoration: underline;
+        }
+        .columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0 2rem;
+        }
+        .col {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(15, 15, 20, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 1.5rem 1.5rem;
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .col:hover {
+            border-color: #ef4444;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px -8px rgba(239,68,68,0.3);
+        }
+        .col h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ef4444;
+        }
+        .col h2 i {
+            font-size: 1.3rem;
+        }
+        .feature-list, .version-list {
+            list-style: none;
+        }
+        .feature-list li, .version-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #e0e5ff;
+        }
+        .feature-list li i, .version-list li i {
+            width: 24px;
+            color: #ef4444;
+            font-size: 1rem;
+        }
+        .version-list li span.version-badge {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 0.1rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+        .download-section {
+            margin: 2rem 0 1.5rem;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.2px;
+        }
+        .section-title span {
+            color: #ef4444;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.2rem;
+        }
+        .version-card {
+            background: rgba(12, 12, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 2px solid rgba(239, 68, 68, 0.4);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .version-card:hover {
+            transform: translateY(-5px);
+            border-color: #ef4444;
+            box-shadow: 0 15px 25px -10px rgba(220, 38, 38, 0.4);
+        }
+        .card-image {
+            background: linear-gradient(145deg, #111116, #1a1a24);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem 1rem;
+            border-bottom: 2px solid rgba(239, 68, 68, 0.3);
+        }
+        .text-logo {
+            text-align: center;
+        }
+        .text-logo .main {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+            text-shadow: 0 0 12px rgba(239,68,68,0.5);
+            display: inline-block;
+        }
+        .card-content {
+            padding: 1rem 1.2rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #fff, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .card-version {
+            font-size: 0.8rem;
+            color: #fca5a5;
+            margin-bottom: 0.6rem;
+            display: inline-block;
+            background: rgba(239,68,68,0.2);
+            padding: 0.1rem 0.6rem;
+            border-radius: 40px;
+            width: fit-content;
+        }
+        .card-desc {
+            font-size: 0.75rem;
+            color: #b9c3e6;
+            margin: 0.3rem 0 1rem;
+            line-height: 1.3;
+        }
+        .btn-download-card {
+            background: linear-gradient(105deg, #dc2626, #b91c1c);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 0.5rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-download-card:hover {
+            background: linear-gradient(105deg, #ef4444, #dc2626);
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(239,68,68,0.4);
+            border-color: rgba(255,255,255,0.4);
+        }
+        /* === Style untuk Fix Bug (sesuai permintaan) === */
+        .info-card {
+            background: rgba(12, 12, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            border: 2px solid rgba(239, 68, 68, 0.5);
+            padding: 1.8rem;
+            margin-top: 2rem;
+            transition: all 0.2s;
+        }
+        .fix-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.8rem;
+        }
+        .fix-image-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0 1rem;
+        }
+        .fix-img {
+            flex: 1;
+            min-width: 240px;
+            background: #111116;
+            border-radius: 24px;
+            border: 2px dashed rgba(239, 68, 68, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            transition: 0.2s;
+        }
+        .fix-img img {
+            max-width: 100%;
+            border-radius: 16px;
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .turn-off-text {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .turn-off-btn {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 0.6rem 2rem;
+            border-radius: 60px;
+            letter-spacing: 2px;
+            box-shadow: 0 0 12px rgba(239,68,68,0.6);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-transform: uppercase;
+        }
+        /* Style sosial links */
+        .social-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .social-btn {
+            background: rgba(239, 68, 68, 0.12);
+            border: 2px solid rgba(239, 68, 68, 0.5);
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.2s;
+            backdrop-filter: blur(5px);
+        }
+        .social-btn i {
+            font-size: 1.2rem;
+            color: #ef4444;
+        }
+        .social-btn:hover {
+            background: rgba(239, 68, 68, 0.35);
+            border-color: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(239,68,68,0.3);
+        }
+        .footer {
+            text-align: center;
+            padding: 1.5rem 0 1rem;
+            border-top: 2px solid rgba(239, 68, 68, 0.3);
+            margin-top: 2rem;
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+        .footer a {
+            color: #ef4444;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 750px) {
+            .container {
+                padding: 1rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .col {
+                padding: 1rem;
+            }
+            .section-title {
+                font-size: 1.4rem;
+            }
+            .cards-grid {
+                gap: 1rem;
+            }
+            .text-logo .main {
+                font-size: 1.2rem;
+            }
+            .card-title {
+                font-size: 1rem;
+            }
+            .fix-title {
+                font-size: 2rem;
+            }
+            .turn-off-btn {
+                font-size: 1.2rem;
+                padding: 0.4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>True VulkanMod</h1>
+        <div class="subhead">
+            Optimized Minecraft Vulkan Experience<br>
+            <span style="font-size: 0.8rem;">Pengalaman Minecraft Vulkan yang Dioptimalkan</span>
+        </div>
+        <div class="creator-badge">
+            <i class="fab fa-tiktok"></i> Created by <a href="#" target="_blank">@ridzzxmc</a> on TikTok
+        </div>
+    </div>
+
+    <div class="columns">
+        <div class="col">
+            <h2><i class="fas fa-bolt"></i> Features / Fitur</h2>
+            <ul class="feature-list">
+                <li><i class="fas fa-tachometer-alt"></i> <strong>Vulkan Renderer</strong> – Native Vulkan 1.2+</li>
+                <li><i class="fas fa-chart-line"></i> <strong>High FPS Boost / Peningkatan FPS</strong> – performa 2x lebih stabil</li>
+                <li><i class="fas fa-microchip"></i> <strong>Reduced Stuttering / Minim Stuttering</strong> – frametime smooth</li>
+                <li><i class="fas fa-mobile-alt"></i> <strong>Optimized for Mobile & PC / Dioptimalkan untuk HP & PC</strong> – ringan & efisien</li>
+                <li><i class="fas fa-tachometer-alt"></i> <strong>Low Overhead Rendering / Rendering Overhead Rendah</strong> – hemat sumber daya</li>
+                <li><i class="fas fa-cubes"></i> <strong>Mod Compatible / Kompatibel dengan Mod</strong> – Fabric only</li>
+            </ul>
+        </div>
+        <div class="col">
+            <h2><i class="fas fa-code-branch"></i> Supported Versions / Versi Didukung</h2>
+            <ul class="version-list">
+                <li><i class="fab fa-minecraft"></i> Minecraft 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.9, 1.21.10 <span class="version-badge">Full Support</span></li>
+                <li><i class="fas fa-cube"></i> Fabric Only / Hanya Fabric</li>
+                <li><i class="fas fa-download"></i> Loader 0.18.1 – 0.18.4</li>
+                <li><i class="fas fa-paint-brush"></i> Renderer LTW</li>
+                <li><i class="fas fa-coffee"></i> Java 21+ required / diperlukan</li>
+                <li><i class="fas fa-exclamation-triangle"></i> <span style="color:#fca5a5;">Versi lain tidak didukung / Other versions not supported</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="download-section">
+        <div class="section-title">Pilih <span>Versi Modpack</span> 1.21.x</div>
+        <div class="cards-grid" id="modpackGrid"></div>
+    </div>
+
+    <div class="download-section">
+        <div class="section-title"><span>True Vulkan Shaders</span></div>
+        <div class="cards-grid" id="shadersGrid"></div>
+        <p style="text-align: center; margin-top: 0.8rem; font-size: 0.75rem; color: #8f9bb3;">
+            <i class="fas fa-info-circle"></i> Shader pack khusus untuk True VulkanMod. Tingkatkan visual dengan efek realistis.<br>
+            <i class="fas fa-info-circle"></i> Shader pack for True VulkanMod. Enhance visuals with realistic effects.
+        </p>
+    </div>
+
+    <!-- ========== FIX BUG (TANPA TEKS, HANYA FOTO DAN TURN OFF) ========== -->
+    <div class="info-card">
+        <div class="fix-title">FIX BUG</div>
+        <div class="fix-image-area">
+            <!-- Foto 1 -->
+            <div class="fix-img">
+                <img src="fixbug_1.jpg" alt="Cara fix bug 1" style="max-width:100%; border-radius:16px;">
+            </div>
+            <!-- Foto 2 -->
+            <div class="fix-img">
+                <img src="fixbug_2.jpg" alt="Cara fix bug 2" style="max-width:100%; border-radius:16px;">
+            </div>
+        </div>
+        <!-- TURN OFF di bawah foto ke-2 -->
+        <div class="turn-off-text">
+            <span class="turn-off-btn">TURN OFF</span>
+        </div>
+    </div>
+
+    <!-- ========== LINK SOSIAL & DONASI ========== -->
+    <div class="info-card">
+        <h3 style="font-size: 1.6rem; font-weight: 700; text-align: center; color:#ef4444; margin-bottom: 1rem;"><i class="fas fa-hashtag"></i> Follow & Support</h3>
+        <div class="social-grid">
+            <a href="https://www.tiktok.com/@ridzzxmc" class="social-btn" target="_blank"><i class="fab fa-tiktok"></i> TikTok @ridzzxmc</a>
+            <a href="https://whatsapp.com/channel/0029VbBlu9dKmCPQdEzpoJ1Q" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i> Saluran WhatsApp</a>
+            <a href="https://sociabuzz.com/ridzzxmc/tribe" class="social-btn" target="_blank"><i class="fas fa-heart"></i> Donasi / Support</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p><i class="fab fa-tiktok"></i> by <a href="#" target="_blank">@ridzzxmc</a> · True VulkanMod for Minecraft</p>
+        <p style="font-size: 0.7rem; margin-top: 4px;"><i class="fas fa-fire" style="color:#ef4444;"></i> Modern Vulkan renderer – performance & visual perfection</p>
+    </footer>
+</div>
+
+<script>
+    const modVersions = ["1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.9", "1.21.10"];
+
+    const modDownloadLinks = {
+        "1.21": "https://www.mediafire.com/file/jdtnqh20sib4x5q/True_VulkanMod_1.21.zip/file",
+        "1.21.1": "https://www.mediafire.com/file/aal9r4p7jxxs3q3/True_VulkanMod_1.21.1.zip/file",
+        "1.21.2": "https://www.mediafire.com/file/wov7nvu70vzlw9r/True_VulkanMod_1.21.2.zip/file",
+        "1.21.3": "https://www.mediafire.com/file/9tl7ydsjf3c5tgi/True_VulkanMod_1.21.3.zip/file",
+        "1.21.4": "https://www.mediafire.com/file/q1slznf2i0epk5c/True_VulkanMod_1.21.4.zip/file",
+        "1.21.5": "https://www.mediafire.com/file/7pi78h3j69ciysm/True_VulkanMod_1.21.5.zip/file",
+        "1.21.9": "https://www.mediafire.com/file/d2w9iw0j0b44kfa/True_VulkanMod_1.21.9.zip/file",
+        "1.21.10": "https://www.mediafire.com/file/303bcaovnsx0bv7/True_VulkanMod_1.21.10.zip/file"
+    };
+
+    const shaders = [
+        { version: "1.21.9", displayName: "True Vulkan Shaders 1.21.9" },
+        { version: "1.21.10", displayName: "True Vulkan Shaders 1.21.10" }
+    ];
+
+    const shaderDownloadLinks = {
+        "1.21.9": "https://www.mediafire.com/file/omzu3clxfcsvkiv/True_Vulkan_Shaders_1.21.9.zip/file",
+        "1.21.10": "https://www.mediafire.com/file/q2e439cri478khy/True_Vulkan_Shaders_1.21.10.zip/file"
+    };
+
+    function downloadItem(url, itemName) {
+        if (!url || url === "#") {
+            showToast(`⚠️ Tautan download untuk ${itemName} belum tersedia.`, true);
+            return;
+        }
+        window.open(url, '_blank');
+        showToast(`➡️ Mengarahkan ke download ${itemName}...`, false);
+    }
+
+    function showToast(msg, isError = false) {
+        const toast = document.createElement('div');
+        toast.textContent = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = isError ? '#7f1a1a' : '#1f2937';
+        toast.style.color = '#fff';
+        toast.style.padding = '6px 16px';
+        toast.style.borderRadius = '40px';
+        toast.style.fontWeight = '500';
+        toast.style.fontSize = '0.8rem';
+        toast.style.zIndex = '1000';
+        toast.style.boxShadow = '0 0 12px rgba(239,68,68,0.5)';
+        toast.style.backdropFilter = 'blur(8px)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    function renderModpackCards() {
+        const container = document.getElementById('modpackGrid');
+        if (!container) return;
+        container.innerHTML = '';
+        modVersions.forEach(version => {
+            const card = document.createElement('div');
+            card.className = 'version-card';
+            card.innerHTML = `
+                <div class="card-image">
+                    <div class="text-logo">
+                        <div class="main">VulkanMod</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">True VulkanMod</div>
+                    <div class="card-version">Minecraft ${version}</div>
+                    <div class="card-desc">Vulkan renderer LTW | Fabric 0.18.1+ | Java 21</div>
+                    <button class="btn-download-card"><i class="fas fa-download"></i> Download Now / Unduh Sekarang</button>
+                </div>
+            `;
+            const btn = card.querySelector('.btn-download-card');
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                downloadItem(modDownloadLinks[version], `True VulkanMod ${version}`);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    function renderShadersCards() {
+        const container = document.getElementById('shadersGrid');
+        if (!container) return;
+        container.innerHTML = '';
+        shaders.forEach(shader => {
+            const card = document.createElement('div');
+            card.className = 'version-card';
+            card.innerHTML = `
+                <div class="card-image">
+                    <div class="text-logo">
+                        <div class="main">True Vulkan Shaders</div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-title">True Vulkan Shaders</div>
+                    <div class="card-version">Minecraft ${shader.version}</div>
+                    <div class="card-desc">Shader pack berbasis Vulkan | Realistic lighting & shadows</div>
+                    <button class="btn-download-card"><i class="fas fa-download"></i> Download Shader / Unduh Shader</button>
+                </div>
+            `;
+            const btn = card.querySelector('.btn-download-card');
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                downloadItem(shaderDownloadLinks[shader.version], `True Vulkan Shaders ${shader.version}`);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    renderModpackCards();
+    renderShadersCards();
+</script>
+</body>
+</html>
